@@ -1,0 +1,672 @@
+.report-shell {
+  max-width: 1440px;
+  margin: auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(16px, 5vw, 88px);
+}
+/* Floating glass island nav. */
+.report-head {
+  position: sticky;
+  top: 14px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  width: min(100%, 1080px);
+  margin: 14px auto 0;
+  padding: 7px 7px 7px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+}
+.report-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font: 400 26px/1 var(--font-serif-stack);
+  letter-spacing: -0.02em;
+}
+.report-brand:hover {
+  text-decoration: none;
+}
+.report-brand b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font: 600 13px/1 var(--font-mono-stack);
+  letter-spacing: -0.02em;
+}
+.report-nav {
+  display: flex;
+  gap: 2px;
+}
+.report-nav a,
+.report-head > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.report-nav a:hover,
+.report-nav [aria-current="page"] {
+  background: var(--tint);
+  color: var(--ink);
+  text-decoration: none;
+}
+.report-head > a:last-child:not(.report-brand) {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+.report-head > a:last-child:not(.report-brand):hover {
+  background: var(--brand-hover);
+  text-decoration: none;
+}
+.report-head > a:last-child:active {
+  transform: scale(0.98);
+}
+.report-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 0 36px;
+  margin-top: auto;
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: 14px;
+}
+.report-main {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 112px) 0;
+}
+/* Double-bezel hero: one machined tray holding two inner cores. */
+.report-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--ground));
+  box-shadow: var(--shadow-lg);
+}
+.report-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 60px);
+  padding-bottom: clamp(150px, 14vw, 210px);
+  border-radius: 24px;
+  color: var(--inverse-ink);
+  background:
+    url("/practice-helix.svg") bottom -8px center / 112% auto no-repeat,
+    radial-gradient(
+      120% 80% at 100% 0%,
+      rgb(240 167 127 / 22%),
+      transparent 55%
+    ),
+    var(--inverse);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+.report-intro .eyebrow {
+  color: var(--inverse-muted);
+}
+.report-intro h1,
+.live-results h1 {
+  font: 400 clamp(46px, 6vw, 92px) / 0.95 var(--font-serif-stack);
+  letter-spacing: -0.03em;
+  margin: 22px 0;
+}
+.report-intro em {
+  font-style: italic;
+  color: var(--inverse-accent);
+}
+.report-intro > p:last-child {
+  color: var(--inverse-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 38ch;
+}
+.report-login .eyebrow::before,
+.dashboard-head .eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.live-results > p {
+  font-size: 18px;
+  max-width: 470px;
+  color: var(--muted);
+}
+.report-login {
+  background: var(--paper);
+  padding: clamp(24px, 3.6vw, 52px);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+.report-login h2,
+.live-results h2 {
+  font: 400 36px/1.1 var(--font-serif-stack);
+  letter-spacing: -0.02em;
+  margin: 10px 0 28px;
+}
+.report-login label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.report-login input {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.report-login button {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+/* Primary pill with a nested arrow island. */
+.report-login form > button:not([type]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  margin-top: 6px;
+  padding: 0 6px 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 600;
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.report-login form > button:not([type]) > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand-ink) 14%, transparent);
+  transition: transform 0.4s var(--ease);
+}
+.report-login form > button:not([type]):hover {
+  background: var(--brand-hover);
+}
+.report-login form > button:not([type]):hover > span {
+  transform: translate(2px, -1px) scale(1.06);
+}
+.report-login form > button:not([type]):active {
+  transform: scale(0.985);
+}
+.report-login button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.report-login p[role] {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.report-login p[role="alert"] {
+  color: var(--error);
+}
+.report-login p[role="alert"] a {
+  text-decoration: underline;
+}
+.report-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+.report-back:hover {
+  color: var(--ink);
+}
+.live-results {
+  max-width: 900px;
+  margin: 24px auto;
+}
+.live-results h1 {
+  overflow-wrap: anywhere;
+}
+.live-results section {
+  padding: 24px 0;
+  border-top: 1px solid var(--edge);
+}
+.live-results .report-focus {
+  background: var(--tint);
+  padding: 26px;
+  border-radius: 16px;
+  margin: 28px 0;
+}
+.report-focus h2,
+.report-row strong {
+  text-transform: capitalize;
+}
+.report-focus a {
+  text-decoration: underline;
+}
+.report-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 60px;
+}
+.report-metrics dt,
+.report-row span {
+  color: var(--muted);
+}
+.report-metrics dd {
+  font: 400 42px/1.1 var(--font-serif-stack);
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+}
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+}
+.input-alternatives {
+  margin-top: 22px;
+  border-top: 1px solid var(--edge);
+  padding-top: 6px;
+}
+.input-alternatives span,
+.device-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+/* shadcn Button variant="outline". */
+.report-login button[type="button"],
+.learner .reset-demo {
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s var(--ease);
+}
+.report-login button[type="button"]:hover {
+  background: var(--tint);
+}
+.learner {
+  max-width: 900px;
+  margin: 20px auto;
+}
+.learner-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+/* shadcn Button (default): solid primary, compact, springy press. */
+.learner button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font: 500 14px/1.2 var(--font-sans-stack);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.learner button:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.learner button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.learner button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.learner-nav button {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--edge);
+}
+.learner-nav button[aria-pressed="true"] {
+  color: var(--brand-ink);
+  background: var(--brand);
+}
+.learner section > h2 {
+  margin: 22px 0 10px;
+}
+.learner form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 22px 0;
+  background: var(--paper);
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
+.learner form > button,
+.learner fieldset {
+  grid-column: 1/-1;
+}
+.learner label {
+  display: grid;
+  gap: 6px;
+}
+.learner input,
+.learner select {
+  max-width: 100%;
+  min-width: 0;
+}
+.learner fieldset {
+  border: 0;
+  padding: 0;
+}
+.learner .choice {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+}
+.learner details {
+  padding: 6px 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--edge);
+}
+.learner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.device-note {
+  margin-top: 30px;
+}
+.report-login form {
+  padding: 0;
+  border: 0;
+}
+.profile-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.profile-tools label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.profile-tools select {
+  color: var(--ink);
+}
+/* shadcn Button variant="ghost". */
+.learner .plain-action {
+  margin-right: auto;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  padding: 0 10px;
+}
+.learner .plain-action:hover:not(:disabled) {
+  background: var(--tint);
+  color: var(--ink);
+}
+.decision-list {
+  margin: 24px 0;
+}
+.decision-list > div {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 4fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.decision-list dt {
+  font-weight: 600;
+}
+.decision-list dd {
+  margin: 0;
+}
+.skill-details > summary {
+  font-weight: 600;
+}
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  transform: translateY(-130%);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px;
+  z-index: 50;
+}
+.skip-link:focus {
+  transform: none;
+}
+@media (min-width: 761px) {
+  .report-entry {
+    min-height: 540px;
+  }
+}
+@media (max-width: 760px) {
+  .report-entry {
+    grid-template-columns: 1fr;
+    border-radius: 26px;
+  }
+  .report-intro,
+  .report-login {
+    border-radius: 20px;
+  }
+  .report-foot {
+    flex-wrap: wrap;
+  }
+  .report-main {
+    padding: 40px 0;
+  }
+  .report-head {
+    border-radius: 22px;
+    top: 8px;
+  }
+  .report-nav {
+    order: 3;
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .report-nav a {
+    flex: none;
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  .report-brand {
+    font-size: 22px;
+  }
+  .report-head > a:last-child:not(.report-brand) {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .decision-list > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .report-intro {
+    padding: 28px 22px 110px;
+  }
+  .report-intro h1 {
+    margin: 12px 0;
+  }
+  .report-intro > p:last-child {
+    font-size: 15px;
+  }
+  .report-main {
+    padding: 28px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-intro,
+  .report-login,
+  .live-results {
+    animation: enter 0.9s var(--ease) both;
+  }
+  .report-login {
+    animation-delay: 0.08s;
+  }
+}
+/* "How it works" asymmetric bento with a spotlight grid: hairlines glow near the cursor. */
+.how {
+  margin-top: clamp(96px, 12vw, 160px);
+}
+.how > h2 {
+  font: 400 clamp(36px, 4.6vw, 64px) / 1 var(--font-serif-stack);
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+  margin: 14px 0 40px;
+}
+.how > h2 em {
+  color: var(--accent);
+}
+.bento {
+  --x: -999px;
+  --y: -999px;
+  list-style: none;
+  margin: 0;
+  padding: 1px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      420px circle at var(--x) var(--y),
+      color-mix(in srgb, var(--accent) 70%, transparent),
+      transparent 70%
+    ),
+    var(--edge);
+}
+.bento li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 240px;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--paper);
+}
+.bento li:first-child {
+  border-radius: 23px 0 0 0;
+}
+.bento li:last-child {
+  border-radius: 0 0 23px 0;
+}
+.bento .bento-wide {
+  grid-column: span 2;
+}
+.bento .mono {
+  font: 500 11px/1.5 var(--font-mono-stack);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.bento strong {
+  font: 400 clamp(24px, 2.4vw, 32px) / 1.1 var(--font-serif-stack);
+  letter-spacing: -0.015em;
+  margin-top: auto;
+  padding-top: 36px;
+}
+.bento p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+.bento-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+@media (max-width: 760px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento .bento-wide {
+    grid-column: auto;
+  }
+  .bento li {
+    min-height: 0;
+    border-radius: 0 !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .how {
+    animation: enter 0.9s var(--ease) 0.2s both;
+  }
+}
+.report-login button.demo-login {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border-style: dashed;
+  text-align: left;
+}
+.demo-login small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}

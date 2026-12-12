@@ -1,0 +1,5 @@
+platform,problem_key,problem_rating,tags,submitted_at,verdict,participant_type
+synthetic,example-a,900,sortings,2026-01-01T10:00:00Z,WA,practice
+synthetic,example-a,900,sortings,2026-01-01T10:08:00Z,AC,practice
+synthetic,example-b,1200,binary search,2026-01-02T10:00:00Z,WA,practice
+synthetic,example-c,1500,dp|binary search,2026-01-03T10:00:00Z,AC,practice

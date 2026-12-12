@@ -1,0 +1,171 @@
+{
+  "snapshot": "cf-archive-2026-12-10",
+  "source": "Codeforces problem archive pages, each marked Finished; links stored per problem.",
+  "problems": [
+    {
+      "key": "4A",
+      "contestId": 4,
+      "index": "A",
+      "name": "Watermelon",
+      "rating": 800,
+      "tags": ["brute force", "math"],
+      "url": "https://codeforces.com/problemset/problem/4/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "71A",
+      "contestId": 71,
+      "index": "A",
+      "name": "Way Too Long Words",
+      "rating": 800,
+      "tags": ["strings"],
+      "url": "https://codeforces.com/problemset/problem/71/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "158A",
+      "contestId": 158,
+      "index": "A",
+      "name": "Next Round",
+      "rating": 800,
+      "tags": ["*special problem", "implementation"],
+      "url": "https://codeforces.com/problemset/problem/158/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "231A",
+      "contestId": 231,
+      "index": "A",
+      "name": "Team",
+      "rating": 800,
+      "tags": ["brute force", "greedy"],
+      "url": "https://codeforces.com/problemset/problem/231/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "282A",
+      "contestId": 282,
+      "index": "A",
+      "name": "Bit++",
+      "rating": 800,
+      "tags": ["implementation"],
+      "url": "https://codeforces.com/problemset/problem/282/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "50A",
+      "contestId": 50,
+      "index": "A",
+      "name": "Domino piling",
+      "rating": 800,
+      "tags": ["greedy", "math"],
+      "url": "https://codeforces.com/problemset/problem/50/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "706B",
+      "contestId": 706,
+      "index": "B",
+      "name": "Interesting drink",
+      "rating": 1100,
+      "tags": ["binary search", "dp", "implementation"],
+      "url": "https://codeforces.com/problemset/problem/706/B",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "474B",
+      "contestId": 474,
+      "index": "B",
+      "name": "Worms",
+      "rating": 1200,
+      "tags": ["binary search", "implementation"],
+      "url": "https://codeforces.com/problemset/problem/474/B",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "580B",
+      "contestId": 580,
+      "index": "B",
+      "name": "Kefa and Company",
+      "rating": 1500,
+      "tags": ["binary search", "sortings", "two pointers"],
+      "url": "https://codeforces.com/problemset/problem/580/B",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "455A",
+      "contestId": 455,
+      "index": "A",
+      "name": "Boredom",
+      "rating": 1500,
+      "tags": ["dp"],
+      "url": "https://codeforces.com/problemset/problem/455/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "189A",
+      "contestId": 189,
+      "index": "A",
+      "name": "Cut Ribbon",
+      "rating": 1300,
+      "tags": ["brute force", "dp"],
+      "url": "https://codeforces.com/problemset/problem/189/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "1A",
+      "contestId": 1,
+      "index": "A",
+      "name": "Theatre Square",
+      "rating": 1000,
+      "tags": ["math"],
+      "url": "https://codeforces.com/problemset/problem/1/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "230A",
+      "contestId": 230,
+      "index": "A",
+      "name": "Dragons",
+      "rating": 1000,
+      "tags": ["greedy", "sortings"],
+      "url": "https://codeforces.com/problemset/problem/230/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "467B",
+      "contestId": 467,
+      "index": "B",
+      "name": "Fedor and New Game",
+      "rating": 1100,
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "constructive algorithms",
+        "implementation"
+      ],
+      "url": "https://codeforces.com/problemset/problem/467/B",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "160A",
+      "contestId": 160,
+      "index": "A",
+      "name": "Twins",
+      "rating": 900,
+      "tags": ["greedy", "sortings"],
+      "url": "https://codeforces.com/problemset/problem/160/A",
+      "phase": "FINISHED"
+    },
+    {
+      "key": "136A",
+      "contestId": 136,
+      "index": "A",
+      "name": "Presents",
+      "rating": 800,
+      "tags": ["implementation"],
+      "url": "https://codeforces.com/problemset/problem/136/A",
+      "phase": "FINISHED"
+    }
+  ]
+}

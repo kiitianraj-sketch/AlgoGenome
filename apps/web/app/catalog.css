@@ -1,0 +1,625 @@
+/* Problems, roadmaps and the connected-judges panel. Flat, hairline, pastel accents. */
+:root {
+  --hair: #0000000f;
+  --hover: #f7f6f3;
+  --chip: #f1f0ec;
+  --chip-hover: #e4e2dc;
+  --chip-ink: #5d5f66;
+  --green-bg: #edf3ec;
+  --green: #346538;
+  --blue-bg: #e1f3fe;
+  --blue: #1f6c9f;
+  --yellow-bg: #fbf3db;
+  --yellow: #956400;
+  --red-bg: #fdebec;
+  --red: #9f2f2d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hair: #ffffff14;
+    --hover: #262c42;
+    --chip: #2b3147;
+    --chip-hover: #363d57;
+    --chip-ink: #c1c7db;
+    --green-bg: #22392a;
+    --green: #a8d5ad;
+    --blue-bg: #1f3347;
+    --blue: #a9d4f5;
+    --yellow-bg: #3a3220;
+    --yellow: #e8c46e;
+    --red-bg: #42252a;
+    --red: #f3b1ae;
+  }
+}
+.report-nav {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+.report-nav [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mono {
+  font: 13px/1.5 var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--blue-bg);
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.catalog {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 88px) 0 96px;
+}
+.catalog-head {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+.catalog-head h1 {
+  font: 400 clamp(52px, 6vw, 88px)/0.98 var(--font-serif-stack);
+  letter-spacing: -0.03em;
+  margin: 6px 0 14px;
+}
+.catalog-head p:last-child {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.catalog-head a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.catalog input,
+.catalog select {
+  font: inherit;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.catalog:where(:not(.roadmap)) button,
+.platforms .gap-actions button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.catalog:where(:not(.roadmap)) button:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.catalog:where(:not(.roadmap)) button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.catalog:where(:not(.roadmap)) button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.catalog-handle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  border-top: 1px solid var(--edge);
+}
+.catalog-handle label {
+  font-weight: 600;
+}
+.catalog-handle p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.catalog-filters {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr repeat(2, 0.8fr) 1fr 1.2fr;
+  gap: 12px;
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+}
+.catalog-filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.catalog-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+.catalog-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+.catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.catalog-table th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.catalog-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+.catalog-table tr:last-child td {
+  border-bottom: 0;
+}
+.catalog-table tbody tr:hover {
+  background: var(--hover);
+}
+.catalog-table td a:hover {
+  text-decoration: underline;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+}
+tr[data-status="solved"] .dot {
+  background: var(--green);
+  border-color: var(--green);
+}
+tr[data-status="tried"] .dot {
+  background: var(--yellow-bg);
+  border-color: var(--yellow);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.catalog .tags button {
+  background: var(--chip);
+  color: var(--chip-ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+}
+.catalog .tags [data-graph] button {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.catalog .tags button:hover {
+  background: var(--chip-hover);
+}
+.catalog-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.track-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.track-grid :is(a, button) {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 10px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+.track-grid :is(a, button):hover {
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.track-grid strong {
+  font: 400 30px/1.05 var(--font-serif-stack);
+  letter-spacing: -0.015em;
+}
+.track-grid :is(a, button) > span:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+.track-grid .tag {
+  justify-self: start;
+}
+.track {
+  padding: 48px 0 24px;
+  border-top: 1px solid var(--edge);
+  scroll-margin-top: 16px;
+}
+.track h2 {
+  font: 400 44px/1 var(--font-serif-stack);
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+}
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: stage;
+}
+.stages li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+  scroll-margin-top: 16px;
+}
+.stages li:target {
+  background: var(--yellow-bg);
+}
+.stages .mono {
+  color: var(--muted);
+}
+.stages p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.stages p a,
+.stages li > a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.platforms {
+  margin: 0 0 40px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+.platforms h2 {
+  font: 400 clamp(30px, 3vw, 42px) / 1.05 var(--font-serif-stack);
+  letter-spacing: -0.015em;
+  margin: 6px 0 22px;
+}
+.platform-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.platform-cards li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--ground);
+}
+.platform-cards .tag {
+  justify-self: start;
+}
+.platform-cards li[data-error] .tag {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.platform-cards a {
+  font-weight: 600;
+  font-size: 17px;
+}
+.platform-cards dl {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+.platform-cards dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.platform-cards dd {
+  margin: 0;
+  font: 400 32px/1.1 var(--font-serif-stack);
+  font-variant-numeric: tabular-nums;
+}
+.platform-cards .note,
+.platform-cards [role="alert"] {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.gap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+}
+.gap-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.gap-list strong {
+  text-transform: capitalize;
+}
+.gap-list p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.gap-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.gap-actions a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.coverage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 10px;
+}
+.coverage-table th,
+.coverage-table td {
+  text-align: left;
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.coverage-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track-grid li,
+  .catalog-head {
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--index, 0) * 60ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .catalog-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stages li {
+    grid-template-columns: 44px 1fr;
+  }
+  .stages li > :last-child {
+    grid-column: 2;
+  }
+  .gap-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Roadmap board: track picker, selected-concept bar, React Flow canvas themed from our tokens. */
+.roadmap .track-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.roadmap .track-grid button {
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 16px;
+}
+.roadmap .track-grid strong {
+  font-size: 24px;
+}
+.roadmap .track-grid button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.roadmap-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 12px;
+  padding: 20px 24px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--paper);
+}
+.roadmap-focus > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.roadmap-focus h2 {
+  font: 400 clamp(28px, 3vw, 38px) / 1.05 var(--font-serif-stack);
+  letter-spacing: -0.015em;
+  margin: 4px 0 6px;
+}
+.roadmap-focus p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.roadmap .roadmap-focus p button,
+.roadmap .stage-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  cursor: pointer;
+}
+.roadmap .stage-name {
+  font-weight: 600;
+  text-decoration: none;
+}
+.stage-name:hover {
+  text-decoration: underline;
+}
+.stages li[aria-current="step"] {
+  background: var(--tint);
+  box-shadow:
+    -12px 0 0 var(--tint),
+    12px 0 0 var(--tint);
+}
+.focus-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 500;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.focus-cta:hover {
+  background: var(--brand-hover);
+  text-decoration: none;
+}
+.focus-cta:active {
+  transform: scale(0.98);
+}
+.focus-cta > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand-ink) 14%, transparent);
+  transition: transform 0.3s var(--ease);
+}
+.focus-cta:hover > span {
+  transform: translateX(2px);
+}
+.roadmap-canvas {
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+  --color-card: var(--paper);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--edge);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--paper);
+  --color-chart-2: var(--leaf);
+  --color-chart-3: var(--muted);
+  border-radius: 20px;
+}
+/* Keep the library beside the canvas instead of stretching the board. */
+.roadmap-canvas .wb-workspace {
+  align-items: start;
+}
+.roadmap-canvas .wb-stack {
+  max-height: 720px;
+  overflow-y: auto;
+}
+/* The global aside rule makes this a flex column; keep library groups at full height. */
+.roadmap-canvas .wb-stack > * {
+  flex-shrink: 0;
+}
+.roadmap-canvas-placeholder {
+  display: grid;
+  place-items: center;
+  height: 560px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--muted);
+}
+.roadmap-reset {
+  margin-top: 10px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.roadmap .track {
+  margin-top: 40px;
+}
+@media (max-width: 760px) {
+  /* A swipeable row keeps the canvas near the top on phones. */
+  .roadmap .track-grid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .roadmap .track-grid li {
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,311 @@
+.performance {
+  --panel: var(--paper);
+  --rule: var(--edge);
+}
+.performance .dashboard-head {
+  border-top: 1px solid var(--edge);
+  padding: 20px 0 6px;
+}
+.dashboard-head h1 {
+  margin: 7px 0 8px;
+}
+.performance .report-metrics {
+  background: var(--tint);
+  padding: 20px 26px;
+  border-radius: 16px;
+  gap: 18px 50px;
+}
+.performance h2 {
+  margin: 30px 0 8px;
+}
+.performance h3 {
+  margin: 24px 0 8px;
+}
+.performance > p {
+  max-width: 72ch;
+  font-size: 15px;
+}
+.dash-menu,
+.dash-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+/* shadcn Tabs. */
+.dash-menu {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.learner .dash-menu button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 8px;
+  min-height: 34px;
+}
+.learner .dash-menu button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--ink);
+}
+.learner .dash-menu button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.dna {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.learner .dna button,
+.learner .topic-row {
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+}
+.learner .dna button {
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.dna button span:first-child {
+  grid-column: 1/-1;
+}
+.learner .dna button:hover:not(:disabled) {
+  background: var(--tint);
+}
+.dna button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.dna-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.dna-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.learner .topic-row,
+.dash-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 11px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+}
+.learner .topic-row {
+  background: transparent;
+}
+.dash-line span,
+.topic-row span,
+.stage small,
+.dependency-map small {
+  color: var(--muted);
+}
+.dash-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.learner .concept-link {
+  background: var(--tint);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  margin: 3px;
+  min-height: 32px;
+  padding: 0 12px;
+}
+.learner .concept-link:hover:not(:disabled) {
+  background: var(--edge);
+}
+.topic-control,
+.dash-controls label {
+  max-width: 330px;
+  margin: 14px 0;
+}
+.dependency-map {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  padding: 18px;
+}
+.dependency-map > div {
+  display: grid;
+  gap: 4px;
+}
+.dependency-map > strong {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-radius: 10px;
+  padding: 12px;
+}
+.topic-readout {
+  display: grid;
+  gap: 3px;
+  margin: 15px 0;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(80px, 145px) 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.stage h3 {
+  margin: 0;
+}
+.stage p {
+  margin: 6px 0;
+}
+.scenario {
+  display: block;
+  color: var(--accent);
+  font: 400 clamp(38px, 6vw, 64px) var(--font-serif-stack);
+}
+.trend-plot {
+  width: min(100%, 560px);
+  display: block;
+  background: var(--panel);
+  margin: 14px 0;
+}
+.dash-controls {
+  gap: 24px;
+}
+.performance input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+}
+@media (max-width: 540px) {
+  .dash-pair {
+    grid-template-columns: 1fr;
+  }
+  .dependency-map {
+    grid-template-columns: 1fr;
+  }
+  .dependency-map > b {
+    transform: rotate(90deg);
+  }
+  .stage {
+    grid-template-columns: 1fr;
+  }
+  .performance .report-metrics {
+    padding: 14px;
+  }
+  .dash-controls {
+    gap: 6px;
+  }
+  .performance .dashboard-head h1 {
+    font-size: 44px;
+  }
+}
+
+.next-session {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background:
+    radial-gradient(
+      100% 120% at 0% 0%,
+      rgb(240 167 127 / 16%),
+      transparent 55%
+    ),
+    var(--inverse);
+  color: var(--inverse-ink);
+  border: 1px solid var(--inverse-edge);
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.next-session .eyebrow {
+  color: var(--inverse-accent);
+}
+.next-session p {
+  color: var(--inverse-muted);
+}
+.learner .next-session button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--inverse-ink);
+  color: var(--inverse);
+  font-weight: 600;
+}
+.learner .next-session button:hover:not(:disabled) {
+  background: #fff;
+}
+.next-session h2 {
+  margin: 6px 0;
+}
+.next-session button {
+  white-space: nowrap;
+}
+
+.intelligence .mission-item {
+  padding: 20px 24px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--panel);
+  margin: 12px 0;
+}
+.mission-item h3 {
+  margin: 5px 0;
+}
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 8px;
+}
+.reason-grid dt {
+  color: var(--muted);
+}
+.reason-grid dd {
+  margin: 0;
+  font: 400 30px/1.1 var(--font-serif-stack);
+}
+.replay-track {
+  border-left: 1px solid var(--edge);
+  padding-left: 28px;
+}
+.replay-track li {
+  padding: 7px 0;
+}
+.intelligence select {
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intelligence details[open] > p,
+  .mission-item {
+    animation: enter 0.5s var(--ease) both;
+  }
+  .dna button:hover {
+    transform: translateY(-1px);
+  }
+}

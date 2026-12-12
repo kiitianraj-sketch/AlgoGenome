@@ -1,0 +1,25 @@
+/* Tailwind for the shadcn-style components only: no preflight, no font tokens
+   (next/font owns --font-*), and utilities stay unlayered so they win over the
+   element rules in style.css. Only components/ui is scanned. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "../components/ui";
+
+@theme {
+  --font-*: initial;
+}
+/* shadcn token names mapped onto the house palette, so light and dark follow it. */
+@theme inline {
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+  --color-card: var(--paper);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
+  --color-muted: var(--tint);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--edge);
+  --color-ring: var(--ring);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--brand-ink);
+}

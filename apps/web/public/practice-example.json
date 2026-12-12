@@ -1,0 +1,38 @@
+[
+  {
+    "platform": "synthetic",
+    "problem_key": "example-a",
+    "problem_rating": 900,
+    "tags": ["sortings"],
+    "submitted_at": "2026-01-01T10:00:00Z",
+    "verdict": "WA",
+    "participant_type": "practice"
+  },
+  {
+    "platform": "synthetic",
+    "problem_key": "example-a",
+    "problem_rating": 900,
+    "tags": ["sortings"],
+    "submitted_at": "2026-01-01T10:08:00Z",
+    "verdict": "AC",
+    "participant_type": "practice"
+  },
+  {
+    "platform": "synthetic",
+    "problem_key": "example-b",
+    "problem_rating": 1200,
+    "tags": ["binary search"],
+    "submitted_at": "2026-01-02T10:00:00Z",
+    "verdict": "WA",
+    "participant_type": "practice"
+  },
+  {
+    "platform": "synthetic",
+    "problem_key": "example-c",
+    "problem_rating": 1500,
+    "tags": ["dp", "binary search"],
+    "submitted_at": "2026-01-03T10:00:00Z",
+    "verdict": "AC",
+    "participant_type": "practice"
+  }
+]

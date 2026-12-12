@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                    String        @id
+  email                 String        @unique
+  passwordHash          String?
+  attestationAcceptedAt DateTime?
+  createdAt             DateTime      @default(now())
+  settings              Json          @default("{}")
+  isDemo                Boolean       @default(false)
+  sessions              Session[]
+  handles               Handle[]
+  history               Submission[]
+  episodes              Episode[]
+  skills                SkillState[]
+  versions              PathVersion[]
+  notes                 ProblemNote[]
+  sheets                Sheet[]
+  upsolves              UpsolveItem[]
+  reveals               Reveal[]
+  audits                AuditLog[]
+}
+
+model Session {
+  digest    String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([userId])
+}
+
+model Handle {
+  platform     String
+  handle       String
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verifiedAt   DateTime?
+  lastSyncedAt DateTime?
+
+  @@id([platform, handle])
+}
+
+model Contest {
+  platform  String
+  contestId String
+  name      String
+  phase     String
+  startTime DateTime
+  duration  Int
+  fetchedAt DateTime
+
+  @@id([platform, contestId])
+}
+
+model Problem {
+  platform   String
+  problemKey String
+  contestId  String?
+  index      String?
+  name       String
+  rating     Int?
+  tags       String[]
+  url        String?
+  source     String
+  weights    QWeight[]
+
+  @@id([platform, problemKey])
+  @@index([platform, contestId])
+}
+
+model Submission {
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform        String
+  submissionId    String
+  problemKey      String
+  createdAt       DateTime
+  participantType String
+  verdict         String
+  details         Json
+  quarantined     Boolean  @default(false)
+
+  @@id([userId, platform, submissionId])
+  @@index([userId, createdAt])
+  @@index([userId, platform, problemKey])
+}
+
+model Episode {
+  id            String    @id
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform      String
+  problemKey    String
+  firstSubmitAt DateTime
+  solvedAt      DateTime?
+  attempts      Int
+  context       String
+  outcome       String
+  evidence      Json
+
+  @@index([userId, platform, problemKey])
+}
+
+model Concept {
+  id            String        @id
+  core          Int
+  category      String
+  tags          String[]
+  prerequisites ConceptEdge[] @relation("child")
+  dependents    ConceptEdge[] @relation("parent")
+  weights       QWeight[]
+}
+
+model ConceptEdge {
+  parentId String
+  childId  String
+  strength Float
+  parent   Concept @relation("parent", fields: [parentId], references: [id], onDelete: Cascade)
+  child    Concept @relation("child", fields: [childId], references: [id], onDelete: Cascade)
+
+  @@id([parentId, childId])
+}
+
+model QWeight {
+  platform   String
+  problemKey String
+  conceptId  String
+  weight     Float
+  source     String
+  problem    Problem @relation(fields: [platform, problemKey], references: [platform, problemKey], onDelete: Cascade)
+  concept    Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@id([platform, problemKey, conceptId])
+}
+
+model SkillState {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conceptId String
+  theta     Float
+  sigma     Float
+  episodes  Int
+  updatedAt DateTime
+
+  @@id([userId, conceptId])
+}
+
+model PathVersion {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  version   Int
+  goal      String
+  trigger   String
+  stages    Json
+  createdAt DateTime @default(now())
+
+  @@id([userId, version])
+}
+
+model ProblemNote {
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemKey String
+  body       String
+  updatedAt  DateTime
+
+  @@id([userId, problemKey])
+}
+
+model Reveal {
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemKey String
+  revealedAt DateTime @default(now())
+
+  @@id([userId, problemKey])
+}
+
+model UpsolveItem {
+  userId     String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemKey String
+  source     String
+  status     String
+
+  @@id([userId, problemKey])
+}
+
+model Sheet {
+  id     String @id
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String
+  items  Json
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id      String   @id
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action  String
+  at      DateTime @default(now())
+  details Json
+
+  @@index([userId, at])
+}

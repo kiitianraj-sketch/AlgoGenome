@@ -1,0 +1,9 @@
+node_modules
+dist
+.next
+package-lock.json
+*.tsbuildinfo
+next-env.d.ts
+.prereq
+reports/*.html
+.claude

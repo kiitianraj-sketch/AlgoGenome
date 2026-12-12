@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:3000"]
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      DATABASE_URL_UNPOOLED: ${DATABASE_URL_UNPOOLED:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+  postgres:
+    image: postgres:17
+    profiles: [local-db]
+    environment:
+      POSTGRES_USER: prereq
+      POSTGRES_DB: prereq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+volumes:
+  postgres-data: {}

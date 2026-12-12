@@ -1,0 +1,20 @@
+{
+  "name": "@prereq/cli",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "commander": "^14.0.0",
+    "@prereq/engine": "*",
+    "@prereq/api": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "cli": "node dist/index.js"
+  }
+}

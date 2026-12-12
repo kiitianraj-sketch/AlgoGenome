@@ -1,0 +1,618 @@
+[
+  {
+    "id": "impl-basics",
+    "core": 800,
+    "group": "Foundations",
+    "requires": [],
+    "tags": ["implementation"]
+  },
+  {
+    "id": "complexity",
+    "core": 1000,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": []
+  },
+  {
+    "id": "math-basics",
+    "core": 800,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": ["math"]
+  },
+  {
+    "id": "sorting",
+    "core": 900,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": ["sortings"]
+  },
+  {
+    "id": "brute-force",
+    "core": 900,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": ["brute force"]
+  },
+  {
+    "id": "simulation",
+    "core": 900,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": ["implementation"]
+  },
+  {
+    "id": "strings-basic",
+    "core": 900,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": ["strings"]
+  },
+  {
+    "id": "recursion",
+    "core": 1100,
+    "group": "Foundations",
+    "requires": ["impl-basics"],
+    "tags": []
+  },
+  {
+    "id": "bit-basics",
+    "core": 1100,
+    "group": "Foundations",
+    "requires": ["math-basics"],
+    "tags": ["bitmasks"]
+  },
+  {
+    "id": "stl-containers",
+    "core": 1100,
+    "group": "Foundations",
+    "requires": ["sorting"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "prefix-sums",
+    "core": 1100,
+    "group": "Techniques",
+    "requires": ["impl-basics"],
+    "tags": []
+  },
+  {
+    "id": "difference-arrays",
+    "core": 1300,
+    "group": "Techniques",
+    "requires": ["prefix-sums"],
+    "tags": []
+  },
+  {
+    "id": "prefix-sums-2d",
+    "core": 1400,
+    "group": "Techniques",
+    "requires": ["prefix-sums"],
+    "tags": []
+  },
+  {
+    "id": "two-pointers",
+    "core": 1300,
+    "group": "Techniques",
+    "requires": ["sorting", "complexity"],
+    "tags": ["two pointers"]
+  },
+  {
+    "id": "sliding-window",
+    "core": 1400,
+    "group": "Techniques",
+    "requires": ["two-pointers"],
+    "tags": ["two pointers"]
+  },
+  {
+    "id": "binary-search",
+    "core": 1200,
+    "group": "Techniques",
+    "requires": ["sorting", "complexity"],
+    "tags": ["binary search"]
+  },
+  {
+    "id": "binary-search-answer",
+    "core": 1500,
+    "group": "Techniques",
+    "requires": ["binary-search"],
+    "tags": ["binary search"]
+  },
+  {
+    "id": "greedy",
+    "core": 1100,
+    "group": "Techniques",
+    "requires": ["sorting"],
+    "tags": ["greedy"]
+  },
+  {
+    "id": "greedy-exchange",
+    "core": 1600,
+    "group": "Techniques",
+    "requires": ["greedy"],
+    "tags": ["greedy"]
+  },
+  {
+    "id": "constructive",
+    "core": 1300,
+    "group": "Techniques",
+    "requires": ["greedy", "math-basics"],
+    "tags": ["constructive algorithms"]
+  },
+  {
+    "id": "monotonic-stack",
+    "core": 1600,
+    "group": "Techniques",
+    "requires": ["stl-containers"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "coordinate-compression",
+    "core": 1500,
+    "group": "Techniques",
+    "requires": ["sorting", "binary-search"],
+    "tags": ["sortings"]
+  },
+  {
+    "id": "hashing-maps",
+    "core": 1100,
+    "group": "Techniques",
+    "requires": ["stl-containers"],
+    "tags": ["hashing"]
+  },
+  {
+    "id": "backtracking",
+    "core": 1400,
+    "group": "Techniques",
+    "requires": ["recursion", "brute-force"],
+    "tags": ["brute force"]
+  },
+  {
+    "id": "bitmask-enum",
+    "core": 1400,
+    "group": "Techniques",
+    "requires": ["bit-basics", "brute-force"],
+    "tags": ["bitmasks", "brute force"]
+  },
+  {
+    "id": "meet-in-middle",
+    "core": 2000,
+    "group": "Techniques",
+    "requires": ["bitmask-enum", "binary-search"],
+    "tags": ["meet-in-the-middle"]
+  },
+  {
+    "id": "gcd-lcm",
+    "core": 1100,
+    "group": "Math",
+    "requires": ["math-basics"],
+    "tags": ["number theory", "math"]
+  },
+  {
+    "id": "modular-arithmetic",
+    "core": 1300,
+    "group": "Math",
+    "requires": ["math-basics"],
+    "tags": ["number theory", "math"]
+  },
+  {
+    "id": "fast-exponentiation",
+    "core": 1400,
+    "group": "Math",
+    "requires": ["modular-arithmetic", "bit-basics"],
+    "tags": ["math"]
+  },
+  {
+    "id": "modular-inverse",
+    "core": 1600,
+    "group": "Math",
+    "requires": ["fast-exponentiation", "gcd-lcm"],
+    "tags": ["number theory"]
+  },
+  {
+    "id": "sieve",
+    "core": 1400,
+    "group": "Math",
+    "requires": ["math-basics", "complexity"],
+    "tags": ["number theory"]
+  },
+  {
+    "id": "prime-factorization",
+    "core": 1400,
+    "group": "Math",
+    "requires": ["sieve"],
+    "tags": ["number theory"]
+  },
+  {
+    "id": "divisors",
+    "core": 1500,
+    "group": "Math",
+    "requires": ["prime-factorization"],
+    "tags": ["number theory"]
+  },
+  {
+    "id": "combinatorics-ncr",
+    "core": 1700,
+    "group": "Math",
+    "requires": ["modular-inverse"],
+    "tags": ["combinatorics"]
+  },
+  {
+    "id": "inclusion-exclusion",
+    "core": 2000,
+    "group": "Math",
+    "requires": ["combinatorics-ncr", "bitmask-enum"],
+    "tags": ["combinatorics"]
+  },
+  {
+    "id": "probability-expectation",
+    "core": 1900,
+    "group": "Math",
+    "requires": ["combinatorics-ncr"],
+    "tags": ["probabilities"]
+  },
+  {
+    "id": "game-theory-basic",
+    "core": 1500,
+    "group": "Math",
+    "requires": ["math-basics", "recursion"],
+    "tags": ["games"]
+  },
+  {
+    "id": "sprague-grundy",
+    "core": 2100,
+    "group": "Math",
+    "requires": ["game-theory-basic", "bit-basics"],
+    "tags": ["games"]
+  },
+  {
+    "id": "matrix-exponentiation",
+    "core": 2000,
+    "group": "Math",
+    "requires": ["fast-exponentiation", "dp-1d"],
+    "tags": ["matrices"]
+  },
+  {
+    "id": "dp-1d",
+    "core": 1300,
+    "group": "Dynamic programming",
+    "requires": ["recursion", "complexity"],
+    "tags": ["dp"]
+  },
+  {
+    "id": "dp-2d",
+    "core": 1500,
+    "group": "Dynamic programming",
+    "requires": ["dp-1d"],
+    "tags": ["dp"]
+  },
+  {
+    "id": "knapsack",
+    "core": 1500,
+    "group": "Dynamic programming",
+    "requires": ["dp-1d"],
+    "tags": ["dp"]
+  },
+  {
+    "id": "lis",
+    "core": 1600,
+    "group": "Dynamic programming",
+    "requires": ["dp-1d", "binary-search"],
+    "tags": ["dp", "binary search"]
+  },
+  {
+    "id": "lcs-edit-distance",
+    "core": 1600,
+    "group": "Dynamic programming",
+    "requires": ["dp-2d", "strings-basic"],
+    "tags": ["dp", "strings"]
+  },
+  {
+    "id": "interval-dp",
+    "core": 1900,
+    "group": "Dynamic programming",
+    "requires": ["dp-2d"],
+    "tags": ["dp"]
+  },
+  {
+    "id": "bitmask-dp",
+    "core": 2000,
+    "group": "Dynamic programming",
+    "requires": ["dp-1d", "bit-basics"],
+    "tags": ["dp", "bitmasks"]
+  },
+  {
+    "id": "digit-dp",
+    "core": 2000,
+    "group": "Dynamic programming",
+    "requires": ["dp-2d", "math-basics"],
+    "tags": ["dp"]
+  },
+  {
+    "id": "dag-dp",
+    "core": 1700,
+    "group": "Dynamic programming",
+    "requires": ["topological-sort", "dp-1d"],
+    "tags": ["dp", "graphs"]
+  },
+  {
+    "id": "tree-dp",
+    "core": 1900,
+    "group": "Dynamic programming",
+    "requires": ["dp-1d", "tree-traversal"],
+    "tags": ["dp", "trees"]
+  },
+  {
+    "id": "rerooting",
+    "core": 2100,
+    "group": "Dynamic programming",
+    "requires": ["tree-dp"],
+    "tags": ["dp", "trees"]
+  },
+  {
+    "id": "dp-optimizations",
+    "core": 2200,
+    "group": "Dynamic programming",
+    "requires": ["dp-2d", "sliding-window", "monotonic-stack"],
+    "tags": ["dp"]
+  },
+  {
+    "id": "probability-dp",
+    "core": 2000,
+    "group": "Dynamic programming",
+    "requires": ["dp-1d", "probability-expectation"],
+    "tags": ["dp", "probabilities"]
+  },
+  {
+    "id": "graph-representation",
+    "core": 1200,
+    "group": "Graphs",
+    "requires": ["stl-containers"],
+    "tags": ["graphs"]
+  },
+  {
+    "id": "dfs",
+    "core": 1300,
+    "group": "Graphs",
+    "requires": ["graph-representation", "recursion"],
+    "tags": ["dfs and similar"]
+  },
+  {
+    "id": "bfs",
+    "core": 1300,
+    "group": "Graphs",
+    "requires": ["graph-representation"],
+    "tags": ["graphs", "shortest paths"]
+  },
+  {
+    "id": "grid-graphs",
+    "core": 1400,
+    "group": "Graphs",
+    "requires": ["bfs", "dfs"],
+    "tags": ["dfs and similar"]
+  },
+  {
+    "id": "connected-components",
+    "core": 1400,
+    "group": "Graphs",
+    "requires": ["dfs"],
+    "tags": ["dfs and similar", "dsu"]
+  },
+  {
+    "id": "bipartite",
+    "core": 1600,
+    "group": "Graphs",
+    "requires": ["bfs", "dfs"],
+    "tags": ["graphs"]
+  },
+  {
+    "id": "cycle-detection",
+    "core": 1600,
+    "group": "Graphs",
+    "requires": ["dfs"],
+    "tags": ["graphs"]
+  },
+  {
+    "id": "topological-sort",
+    "core": 1700,
+    "group": "Graphs",
+    "requires": ["dfs", "bfs"],
+    "tags": ["graphs"]
+  },
+  {
+    "id": "dijkstra",
+    "core": 1800,
+    "group": "Graphs",
+    "requires": ["bfs", "stl-containers"],
+    "tags": ["shortest paths"]
+  },
+  {
+    "id": "zero-one-bfs",
+    "core": 1900,
+    "group": "Graphs",
+    "requires": ["bfs", "dijkstra"],
+    "tags": ["shortest paths"]
+  },
+  {
+    "id": "bellman-ford",
+    "core": 1900,
+    "group": "Graphs",
+    "requires": ["graph-representation"],
+    "tags": ["shortest paths"]
+  },
+  {
+    "id": "floyd-warshall",
+    "core": 1800,
+    "group": "Graphs",
+    "requires": ["dp-2d", "graph-representation"],
+    "tags": ["shortest paths"]
+  },
+  {
+    "id": "dsu",
+    "core": 1700,
+    "group": "Graphs",
+    "requires": ["graph-representation"],
+    "tags": ["dsu"]
+  },
+  {
+    "id": "mst",
+    "core": 1800,
+    "group": "Graphs",
+    "requires": ["dsu", "greedy", "sorting"],
+    "tags": ["graphs", "dsu"]
+  },
+  {
+    "id": "scc",
+    "core": 2100,
+    "group": "Graphs",
+    "requires": ["dfs", "topological-sort"],
+    "tags": ["graphs"]
+  },
+  {
+    "id": "bridges-articulation",
+    "core": 2100,
+    "group": "Graphs",
+    "requires": ["dfs"],
+    "tags": ["graphs"]
+  },
+  {
+    "id": "max-flow",
+    "core": 2400,
+    "group": "Graphs",
+    "requires": ["bfs", "dfs"],
+    "tags": ["flows"]
+  },
+  {
+    "id": "tree-traversal",
+    "core": 1400,
+    "group": "Trees",
+    "requires": ["dfs"],
+    "tags": ["trees"]
+  },
+  {
+    "id": "tree-diameter",
+    "core": 1700,
+    "group": "Trees",
+    "requires": ["tree-traversal", "bfs"],
+    "tags": ["trees"]
+  },
+  {
+    "id": "euler-tour",
+    "core": 1900,
+    "group": "Trees",
+    "requires": ["tree-traversal", "prefix-sums"],
+    "tags": ["trees", "data structures"]
+  },
+  {
+    "id": "binary-lifting",
+    "core": 2000,
+    "group": "Trees",
+    "requires": ["tree-traversal", "bit-basics"],
+    "tags": ["trees"]
+  },
+  {
+    "id": "lca",
+    "core": 2000,
+    "group": "Trees",
+    "requires": ["binary-lifting"],
+    "tags": ["trees"]
+  },
+  {
+    "id": "small-to-large",
+    "core": 2200,
+    "group": "Trees",
+    "requires": ["tree-traversal", "stl-containers"],
+    "tags": ["trees", "data structures"]
+  },
+  {
+    "id": "sparse-table",
+    "core": 1800,
+    "group": "Data structures",
+    "requires": ["prefix-sums", "bit-basics"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "fenwick-tree",
+    "core": 1800,
+    "group": "Data structures",
+    "requires": ["prefix-sums", "bit-basics"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "segment-tree",
+    "core": 1900,
+    "group": "Data structures",
+    "requires": ["recursion", "prefix-sums"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "lazy-propagation",
+    "core": 2100,
+    "group": "Data structures",
+    "requires": ["segment-tree"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "sqrt-decomposition",
+    "core": 2100,
+    "group": "Data structures",
+    "requires": ["prefix-sums", "complexity"],
+    "tags": ["data structures"]
+  },
+  {
+    "id": "trie",
+    "core": 1800,
+    "group": "Data structures",
+    "requires": ["strings-basic"],
+    "tags": ["strings", "data structures"]
+  },
+  {
+    "id": "string-hashing",
+    "core": 1800,
+    "group": "Strings",
+    "requires": ["strings-basic", "modular-arithmetic"],
+    "tags": ["hashing", "strings"]
+  },
+  {
+    "id": "prefix-function-kmp",
+    "core": 1900,
+    "group": "Strings",
+    "requires": ["strings-basic"],
+    "tags": ["strings"]
+  },
+  {
+    "id": "z-function",
+    "core": 1900,
+    "group": "Strings",
+    "requires": ["strings-basic"],
+    "tags": ["strings"]
+  },
+  {
+    "id": "manacher-palindromes",
+    "core": 2000,
+    "group": "Strings",
+    "requires": ["strings-basic", "two-pointers"],
+    "tags": ["strings"]
+  },
+  {
+    "id": "suffix-array",
+    "core": 2300,
+    "group": "Strings",
+    "requires": ["sorting", "string-hashing"],
+    "tags": ["string suffix structures"]
+  },
+  {
+    "id": "geometry-basics",
+    "core": 1700,
+    "group": "Geometry",
+    "requires": ["math-basics"],
+    "tags": ["geometry"]
+  },
+  {
+    "id": "convex-hull",
+    "core": 2100,
+    "group": "Geometry",
+    "requires": ["geometry-basics", "sorting"],
+    "tags": ["geometry"]
+  }
+]

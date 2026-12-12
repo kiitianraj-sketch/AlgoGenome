@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.taste-skill/
+coverage/
+.prereq/
+/ps1_copy.zip

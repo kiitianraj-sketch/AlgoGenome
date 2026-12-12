@@ -1,0 +1,115 @@
+.account {
+  max-width: 1000px;
+}
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 36rem;
+  margin-bottom: 20px;
+}
+.heatmap span {
+  aspect-ratio: 1.65;
+  border-radius: 3px;
+}
+.account textarea {
+  width: 100%;
+  display: block;
+  min-height: 90px;
+  padding: 10px 12px;
+}
+.account-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.account > h1 {
+  margin-bottom: 32px;
+}
+.account form {
+  display: grid;
+  gap: 16px;
+  max-width: 34rem;
+  margin: 16px 0;
+}
+.account input,
+.account select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 4px;
+  padding: 10px 12px;
+}
+.account .check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 400;
+}
+.account .check input {
+  width: 18px;
+}
+.account button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 500;
+  min-height: 40px;
+  padding: 0 18px;
+  width: fit-content;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.account button:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.account button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.account .secondary {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--edge);
+  box-shadow: var(--shadow-sm);
+}
+.account .secondary:hover:not(:disabled) {
+  background: var(--tint);
+}
+.account button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.account-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+.account pre {
+  overflow: auto;
+  max-height: 18rem;
+}
+.account summary {
+  cursor: pointer;
+}
+.demo-account {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--edge);
+}
+.demo-account small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.demo-account a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

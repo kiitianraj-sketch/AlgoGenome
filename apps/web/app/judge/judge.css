@@ -1,0 +1,87 @@
+.judge-shell.learner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 5vw, 64px) 60px;
+}
+.judge-head {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding: 23px 0;
+  margin-bottom: 36px;
+  gap: 18px;
+}
+.judge-shell > h1 {
+  font: 400 clamp(48px, 7vw, 96px)/0.98 var(--font-serif-stack);
+  letter-spacing: -0.03em;
+  margin: 12px 0;
+}
+.judge-shell > p {
+  max-width: 72ch;
+}
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 9px;
+  margin: 22px 0 8px;
+}
+.learner .persona-grid button {
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  padding: 18px;
+  min-height: 0;
+}
+.learner .persona-grid button:hover:not(:disabled) {
+  background: var(--tint);
+}
+.persona-grid button strong,
+.persona-grid button span {
+  display: block;
+}
+.persona-grid button strong {
+  font: 400 32px/1.1 var(--font-serif-stack);
+  margin-bottom: 4px;
+}
+.learner .persona-grid [aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--ink);
+  box-shadow: inset 0 2px var(--accent);
+}
+.learner .reset-demo {
+  background: transparent;
+  color: var(--ink);
+}
+.judge-console,
+.judge-check {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  padding: 22px 24px;
+  margin: 18px 0;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.judge-console > div + div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.judge-check button {
+  margin: 5px;
+}
+.judge-console h2 {
+  margin: 6px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .persona-grid button,
+  .intelligence button {
+    transition:
+      transform 0.16s,
+      background-color 0.16s;
+  }
+  .persona-grid button:hover,
+  .intelligence button:hover {
+    transform: translateY(-2px);
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@prereq/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/swagger": "^11.2.0",
+    "@prereq/shared": "*",
+    "rxjs": "^7.8.2",
+    "reflect-metadata": "^0.2.2",
+    "@prereq/engine": "*",
+    "@prereq/db": "*"
+  },
+  "devDependencies": {
+    "tsc-watch": "^7.1.1",
+    "supertest": "^7.1.0",
+    "@types/supertest": "^6.0.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc-watch --onSuccess \"node dist/main.js\"",
+    "test": "vitest run"
+  }
+}

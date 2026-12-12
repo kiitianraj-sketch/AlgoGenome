@@ -1,0 +1,36 @@
+{
+  "name": "prereq",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:contracts": "npm run build -w @prereq/shared -w @prereq/engine -w @prereq/db",
+    "predev": "npm run build:contracts",
+    "dev": "concurrently -k \"npm run dev -w @prereq/api\" \"npm run dev -w @prereq/web\"",
+    "build": "npm run build:contracts && npm run build -w @prereq/api -w @prereq/cli -w @prereq/web",
+    "pretest": "npm run build:contracts",
+    "test": "npm run test:workspace && npm test --workspaces --if-present",
+    "test:workspace": "node --test tests/workspace.test.mjs",
+    "lint": "npm run build:contracts && eslint . && prettier --check . && npm run typecheck --workspaces",
+    "db:migrate": "npm run migrate -w @prereq/db",
+    "prereq": "npm run cli --silent -w @prereq/cli --",
+    "db:seed": "npm run build:contracts && npm run seed -w @prereq/db",
+    "preprereq": "npm run build:contracts && npm run build -w @prereq/api -w @prereq/cli"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.30.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^5.1.2"
+  }
+}

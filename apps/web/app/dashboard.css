@@ -1,0 +1,184 @@
+/* Dashboard tab: header, quick actions, AI coach card; the bento itself uses Tailwind. */
+.app-main > main.dash-studio {
+  max-width: 1320px;
+  padding-inline: clamp(16px, 3vw, 40px);
+  padding-bottom: 64px;
+}
+.dash-studio > p[role="status"]:empty {
+  display: none;
+}
+.dash {
+  display: grid;
+  gap: 16px;
+}
+.dash-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 8px 0 12px;
+}
+.dash-head > div {
+  flex: 1 1 420px;
+  max-width: 720px;
+}
+.dash-head h1 {
+  font: 400 clamp(40px, 5vw, 64px) / 1 var(--font-serif-stack);
+  letter-spacing: -0.03em;
+  margin: 6px 0 10px;
+}
+.dash-head p:last-child {
+  color: var(--muted);
+  font-size: 16px;
+}
+.dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dash-actions button,
+.dash-empty button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 13px/1 var(--font-sans-stack);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.dash-actions button:hover,
+.dash-empty button:hover {
+  background: var(--tint);
+}
+.dash-actions button:active,
+.dash-empty button:active,
+.coach-button:active:not(:disabled),
+.dash-banner:active {
+  transform: scale(0.98);
+}
+.dash-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--edge));
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font: 14px/1.5 var(--font-sans-stack);
+  text-align: left;
+  cursor: pointer;
+}
+.coach {
+  padding: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--ground));
+}
+.coach-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: clamp(18px, 2.5vw, 28px);
+  border-radius: 22px;
+  background: var(--inverse);
+  color: var(--inverse-ink);
+}
+.coach-head > div {
+  flex: 1 1 380px;
+}
+.coach-head .eyebrow {
+  color: var(--inverse-accent);
+}
+.coach-head h2 {
+  font: 400 clamp(26px, 3vw, 36px) / 1.05 var(--font-serif-stack);
+  letter-spacing: -0.015em;
+  margin: 6px 0 8px;
+}
+.coach-head p:last-child {
+  color: var(--inverse-muted);
+  font-size: 14px;
+  max-width: 60ch;
+}
+.coach-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 6px 6px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--inverse-ink);
+  color: var(--inverse);
+  font: 500 14px/1 var(--font-sans-stack);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+.coach-button > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--inverse) 10%, transparent);
+  transition: transform 0.4s var(--ease);
+}
+.coach-button:hover:not(:disabled) > span {
+  transform: rotate(20deg) scale(1.06);
+}
+.coach-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.coach [role="status"]:not(:empty) {
+  padding: 16px clamp(18px, 2.5vw, 28px) 18px;
+}
+.coach-text {
+  margin: 0;
+  max-width: 75ch;
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.coach-note {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.coach-text + .coach-note {
+  margin: 10px 0 0;
+}
+.dash-empty {
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px dashed var(--edge);
+  border-radius: 24px;
+  background: var(--paper);
+}
+.dash-empty h2 {
+  font: 400 34px/1.05 var(--font-serif-stack);
+  margin-bottom: 8px;
+}
+.dash-empty p {
+  color: var(--muted);
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+.dash-empty div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
