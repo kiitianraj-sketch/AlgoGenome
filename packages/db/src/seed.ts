@@ -1,4 +1,5 @@
 import { database, seedGraph } from "./index";
+
 async function main() {
   const db = await database();
   try {
@@ -8,7 +9,8 @@ async function main() {
     await db.close();
   }
 }
-void main().catch(() => {
-  console.error("Database seeding failed. Check connection and migrations.");
+
+void main().catch((error) => {
+  console.error("Database seeding failed:", error);
   process.exitCode = 1;
 });

@@ -114,7 +114,14 @@ async function connect(): Promise<Database> {
     });
     return {
       ...connection(client),
-      transaction: (work) => client.$transaction((tx) => work(connection(tx))),
+      transaction: (work) =>
+        client.$transaction(
+          (tx) => work(connection(tx)),
+          {
+            maxWait: 30000,
+            timeout: 60000,
+          },
+        ),
       close: () => client.$disconnect(),
     };
   }
